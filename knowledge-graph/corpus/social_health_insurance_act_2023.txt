@@ -1,0 +1,60 @@
+SOCIAL HEALTH INSURANCE ACT 2023
+LAWS OF KENYA — No. 13 of 2023
+
+Source: Kenya Law Reports — kenyalaw.org
+Retrieved: January 2026
+URL: https://kenyalaw.org/lex/actview.xql?actid=No.%2013%20of%202023
+
+Assented to: 19 October 2023
+Effective date (SHIF contributions): 1 October 2024
+
+=== SECTION 26 — CONTRIBUTIONS ===
+
+Every employed person shall contribute to the Social Health Insurance Fund
+at the rate of 2.75% (two point seven five percent) of their gross monthly salary.
+
+Rate:    2.75% of gross monthly salary
+Minimum: KES 300 per month
+Maximum: None — rate applies to full gross salary with no cap
+
+Formula: SHIF = max(grossMonthly × 0.0275, 300)
+
+The employer shall deduct the employee's contribution from the employee's salary
+and remit both the employee and employer portions to the Social Health Authority (SHA).
+
+=== TRANSITION FROM NHIF ===
+
+NHIF (National Hospital Insurance Fund) ceased operations for contribution
+purposes on 30 September 2024. From 1 October 2024, all contributions are
+directed to SHIF under the Social Health Authority.
+
+NHIF membership records, contribution histories, and benefit entitlements
+were migrated to SHA.
+
+=== SHIF vs NHIF — KEY DIFFERENCES ===
+
+  NHIF: Fixed monthly contributions based on salary band table
+  SHIF: Percentage-based (2.75% of gross, min KES 300) — no band table
+
+For high earners, SHIF contributions are significantly higher than NHIF was.
+
+Example:
+  Salary KES 100,000
+  Old NHIF: KES 1,700/month (fixed per band)
+  New SHIF: 100,000 × 2.75% = KES 2,750/month
+
+=== ALLOWABLE DEDUCTION (from 27 December 2024) ===
+
+Under the Kenya Tax Laws Amendment Act 2024 (Section 2, effective 27 Dec 2024),
+SHIF contributions are an allowable deduction against taxable income:
+
+  Taxable income = gross − NSSF − SHIF − AHL
+
+=== SHIF RELIEF — REPEALED ===
+
+A SHIF tax relief (reducing PAYE tax liability by SHIF contribution amount)
+was briefly available in 2024 but was REPEALED by the Kenya Tax Laws
+Amendment Act 2024, effective 27 December 2024.
+
+SHIF is an ALLOWABLE DEDUCTION — it reduces taxable INCOME.
+SHIF is NOT a RELIEF — it does not reduce tax LIABILITY directly.

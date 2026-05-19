@@ -1,0 +1,71 @@
+KENYA TAX LAWS (AMENDMENT) ACT 2024
+LAWS OF KENYA — No. 41 of 2024
+
+Source: Kenya Law Reports — kenyalaw.org
+Retrieved: January 2026
+URL: https://kenyalaw.org/lex/actview.xql?actid=No.%2041%20of%202024
+
+Assented to: 27 December 2024
+Effective date: 27 December 2024
+
+=== CRITICAL CHANGES — READ CAREFULLY ===
+
+This Act made three significant changes to the PAYE computation framework
+effective 27 December 2024. These changes are CURRENTLY IN FORCE as of January 2026.
+
+─────────────────────────────────────────────────────────────────────────────
+CHANGE 1 — ALLOWABLE DEDUCTIONS EXPANDED (Section 2)
+─────────────────────────────────────────────────────────────────────────────
+
+Before this Act (prior to 27 Dec 2024):
+  Taxable income = gross salary − NSSF only
+
+After this Act (from 27 Dec 2024):
+  Taxable income = gross salary − NSSF − SHIF − AHL
+
+All three statutory deductions (NSSF, SHIF, and AHL) now reduce the
+taxable income base before PAYE is computed.
+
+This is a TAXPAYER-FAVOURABLE change — it reduces the amount of income
+subject to PAYE tax.
+
+─────────────────────────────────────────────────────────────────────────────
+CHANGE 2 — SHIF RELIEF REPEALED (Section 2)
+─────────────────────────────────────────────────────────────────────────────
+
+The SHIF relief (ability to claim SHIF contributions as a tax relief against
+PAYE liability) was REPEALED.
+
+Before this Act: SHIF contributions could reduce your PAYE tax liability
+After this Act: SHIF contributions are NOT a relief against PAYE
+
+However, SHIF reduces taxable INCOME (see Change 1 above) — it no longer
+reduces taxable LIABILITY directly.
+
+─────────────────────────────────────────────────────────────────────────────
+CHANGE 3 — AHL RELIEF REPEALED (Section 2)
+─────────────────────────────────────────────────────────────────────────────
+
+The AHL relief (ability to claim Affordable Housing Levy as a tax relief)
+was REPEALED simultaneously with SHIF relief.
+
+─────────────────────────────────────────────────────────────────────────────
+RELIEFS REMAINING AS OF JANUARY 2026
+─────────────────────────────────────────────────────────────────────────────
+
+ONLY the following relief applies to PAYE:
+  Personal Relief: KES 2,400 per month (KES 28,800 per year)
+
+All other reliefs (SHIF relief, AHL relief) have been repealed.
+
+─────────────────────────────────────────────────────────────────────────────
+UPDATED PAYE COMPUTATION FORMULA (from 27 December 2024)
+─────────────────────────────────────────────────────────────────────────────
+
+Step 1: Compute NSSF = Tier I + Tier II (NSSF Act 2013, Phase 3)
+Step 2: Compute SHIF = max(gross × 2.75%, 300)
+Step 3: Compute AHL  = gross × 1.5%
+Step 4: Taxable income = max(gross − NSSF − SHIF − AHL, 0)
+Step 5: Apply progressive PAYE bands to taxable income
+Step 6: Net PAYE = max(gross_tax − personal_relief_2400, 0)
+Step 7: Net pay = gross − NSSF − SHIF − AHL − net_PAYE

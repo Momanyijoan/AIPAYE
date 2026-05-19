@@ -1,0 +1,36 @@
+FINANCE ACT 2023
+LAWS OF KENYA
+
+Source: Kenya Law Reports — kenyalaw.org
+Retrieved: January 2026
+URL: https://kenyalaw.org/lex/actview.xql?actid=No.%204%20of%202023
+
+Effective date: 1 July 2023
+
+=== PAYE TAX BANDS (Section 3 — Amendment to Sixth Schedule, Income Tax Act) ===
+
+The Finance Act 2023 amended the tax bands applicable to employment income.
+The following bands apply to monthly taxable income:
+
+  Band 1: First KES 24,000             → 10%
+  Band 2: Next KES 8,333              → 25%   (cumulative up to KES 32,333)
+  Band 3: Next KES 467,667            → 30%   (cumulative up to KES 500,000)
+  Band 4: Next KES 300,000            → 32.5% (cumulative up to KES 800,000)
+  Band 5: Above KES 800,000           → 35%
+
+These rates supersede all previous bands. The 32.5% and 35% bands are new
+additions introduced by this Act, significantly increasing the tax burden
+on higher-income earners above KES 500,000 per month.
+
+=== AFFORDABLE HOUSING LEVY (Section 84 — Amendment) ===
+
+The Finance Act 2023 introduced an Affordable Housing Levy deducted from
+employment income at the rate of 1.5% of gross monthly salary.
+
+NOTE: The AHL was subsequently confirmed and regulated by the Affordable
+Housing Act 2024. See affordable_housing_act_2024.txt for full details.
+
+=== PERSONAL RELIEF ===
+
+Personal relief remains KES 2,400 per month (KES 28,800 per year) for all
+resident individual taxpayers. No change from prior year.

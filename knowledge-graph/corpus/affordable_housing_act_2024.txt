@@ -1,0 +1,53 @@
+AFFORDABLE HOUSING ACT 2024
+LAWS OF KENYA — No. 5 of 2024
+
+Source: Kenya Law Reports — kenyalaw.org
+Retrieved: January 2026
+URL: https://kenyalaw.org/lex/actview.xql?actid=No.%205%20of%202024
+
+Assented to: 19 March 2024
+Effective date: 19 March 2024
+
+=== AFFORDABLE HOUSING LEVY — Section 7 ===
+
+Section 7 of the Affordable Housing Act 2024 establishes the Affordable
+Housing Levy (AHL) as a mandatory statutory deduction from employment income.
+
+Rate: 1.5% of gross monthly salary
+Cap: None — the rate applies to the full gross salary with no upper limit
+Minimum: None stated (1.5% applies from first shilling)
+
+Formula: AHL = grossMonthly × 0.015
+
+Both the employer and employee each contribute 1.5% (total 3% combined).
+The employee's share is deducted from gross salary.
+
+=== LEGAL STATUS ===
+
+The AHL was challenged in the High Court in 2024. The Court of Appeal
+subsequently upheld its constitutionality, and the levy remains in force.
+
+=== ALLOWABLE DEDUCTION ===
+
+As of 27 December 2024, AHL is an allowable deduction reducing taxable
+income under the Kenya Tax Laws Amendment Act 2024 (Section 2).
+
+Prior to 27 December 2024:
+  Taxable income = gross − NSSF only
+
+From 27 December 2024:
+  Taxable income = gross − NSSF − SHIF − AHL
+
+=== RELIEF — REPEALED ===
+
+An AHL tax relief (offsetting AHL against PAYE liability) was briefly
+introduced but was REPEALED by the Kenya Tax Laws Amendment Act 2024
+effective 27 December 2024.
+
+AHL is an ALLOWABLE DEDUCTION (reduces taxable income).
+AHL is NOT a RELIEF (does not directly reduce tax liability).
+
+=== REMITTANCE ===
+
+Employers must remit AHL contributions to the Affordable Housing Fund
+by the 9th day of the following month, together with PAYE.

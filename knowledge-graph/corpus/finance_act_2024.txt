@@ -1,0 +1,38 @@
+FINANCE ACT 2024
+LAWS OF KENYA
+
+Source: Kenya Law Reports — kenyalaw.org
+Retrieved: January 2026
+URL: https://kenyalaw.org/lex/actview.xql?actid=No.%20006%20of%202024
+
+Assented to: 27 June 2024
+Effective date: Various provisions — see below
+
+=== SOCIAL HEALTH INSURANCE FUND — SHIF (Section 4) ===
+
+The Finance Act 2024 operationalised the Social Health Insurance Fund (SHIF),
+replacing the National Hospital Insurance Fund (NHIF) with effect from 1 October 2024.
+
+SHIF contribution rate: 2.75% of gross monthly salary
+Minimum monthly contribution: KES 300
+Maximum: No upper cap (rate applies to full gross salary)
+
+Formula: max(grossMonthly × 0.0275, 300)
+
+SHIF is administered by the Social Health Authority (SHA) under the Social
+Health Insurance Act 2023. The Finance Act 2024 provided the fiscal framework
+for transition from NHIF to SHIF.
+
+=== AFFORDABLE HOUSING LEVY — CONFIRMATION (Section 8) ===
+
+The Finance Act 2024 confirmed the Affordable Housing Levy at 1.5% of gross
+monthly salary, consistent with the Affordable Housing Act 2024.
+
+=== PERSONAL RELIEF ===
+
+Personal relief: KES 2,400/month (unchanged).
+
+NOTE: SHIF relief (i.e., the ability to deduct SHIF contributions from tax
+liability as a relief) was introduced in 2024 but was subsequently REPEALED
+by the Kenya Tax Laws Amendment Act 2024 (effective 27 December 2024).
+See tax_laws_amendment_act_2024.txt for details.

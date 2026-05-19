@@ -1,0 +1,109 @@
+KRA PAYE GUIDELINES 2025
+KENYA REVENUE AUTHORITY — PUBLIC NOTICE
+
+Source: Kenya Revenue Authority — kra.go.ke
+Retrieved: January 2026
+URL: https://www.kra.go.ke/individual/filing-paying/types-of-taxes/paye
+
+=== CURRENT PAYE DEDUCTION RATES (effective January 2026) ===
+
+All employers are required to deduct PAYE from employees' gross emoluments
+monthly and remit to KRA by the 9th of the following month via iTax.
+
+─────────────────────────────────────────────────────────────────────────────
+STEP 1: COMPUTE STATUTORY DEDUCTIONS
+─────────────────────────────────────────────────────────────────────────────
+
+NSSF (National Social Security Fund) — Phase 3, effective Feb 2025
+  Tier I:  6% of salary up to KES 8,000 (max KES 480/month)
+  Tier II: 6% of salary from KES 8,001 to KES 72,000 (max KES 3,840/month)
+  Maximum total employee NSSF: KES 4,320/month
+
+SHIF (Social Health Insurance Fund) — effective Oct 2024
+  Rate: 2.75% of gross monthly salary
+  Minimum: KES 300/month
+  No maximum cap
+
+AHL (Affordable Housing Levy) — effective March 2024
+  Rate: 1.5% of gross monthly salary
+  No maximum cap
+
+─────────────────────────────────────────────────────────────────────────────
+STEP 2: COMPUTE TAXABLE INCOME
+─────────────────────────────────────────────────────────────────────────────
+
+As per Kenya Tax Laws Amendment Act 2024 (effective 27 Dec 2024):
+
+  Taxable Income = Gross Salary − NSSF − SHIF − AHL
+
+─────────────────────────────────────────────────────────────────────────────
+STEP 3: APPLY PROGRESSIVE PAYE BANDS (Finance Act 2023)
+─────────────────────────────────────────────────────────────────────────────
+
+Monthly Taxable Income     Tax Rate
+─────────────────────────────────────
+First KES 24,000           10%
+Next KES 8,333             25%
+Next KES 467,667           30%
+Next KES 300,000           32.5%
+Above KES 800,000          35%
+
+─────────────────────────────────────────────────────────────────────────────
+STEP 4: APPLY PERSONAL RELIEF
+─────────────────────────────────────────────────────────────────────────────
+
+Personal Relief: KES 2,400 per month
+
+PAYE Payable = max(Gross Tax − KES 2,400, 0)
+
+NOTE: SHIF relief and AHL relief were both REPEALED effective 27 Dec 2024.
+Personal relief is the ONLY available relief as of January 2026.
+
+─────────────────────────────────────────────────────────────────────────────
+STEP 5: NET PAY
+─────────────────────────────────────────────────────────────────────────────
+
+Net Pay = Gross Salary − NSSF − SHIF − AHL − PAYE
+
+─────────────────────────────────────────────────────────────────────────────
+WORKED EXAMPLE — Gross Salary KES 80,000
+─────────────────────────────────────────────────────────────────────────────
+
+  NSSF Tier I:  KES 8,000 × 6% = KES 480
+  NSSF Tier II: (KES 80,000 − KES 8,000) × 6% = 72,000 × 6% = KES 3,840
+    → NSSF capped at KES 4,320 (UEL reached — Tier II max = 3,840)
+    → Total NSSF = KES 4,320
+
+  SHIF: KES 80,000 × 2.75% = KES 2,200
+
+  AHL:  KES 80,000 × 1.5% = KES 1,200
+
+  Taxable Income: KES 80,000 − 4,320 − 2,200 − 1,200 = KES 72,280
+
+  PAYE:
+    KES 24,000 × 10% = KES 2,400
+    KES 8,333  × 25% = KES 2,083.25
+    KES 39,947 × 30% = KES 11,984.10
+    Gross Tax = KES 16,467.35
+    Less Personal Relief = KES 2,400
+    PAYE = KES 14,067.35
+
+  Net Pay = KES 80,000 − 4,320 − 2,200 − 1,200 − 14,067.35 = KES 58,212.65
+
+─────────────────────────────────────────────────────────────────────────────
+REMITTANCE DEADLINES
+─────────────────────────────────────────────────────────────────────────────
+
+PAYE:  9th of the following month (via iTax)
+NSSF:  9th of the following month (via eCitizen)
+SHIF:  9th of the following month (via SHA portal)
+AHL:   9th of the following month (via eCitizen/AHF portal)
+
+─────────────────────────────────────────────────────────────────────────────
+KRA HELPDESK
+─────────────────────────────────────────────────────────────────────────────
+
+Phone:   0800 720 469 (toll-free, Mon–Fri 8am–5pm EAT)
+Email:   callcentre@kra.go.ke
+Portal:  itax.kra.go.ke
+Website: kra.go.ke

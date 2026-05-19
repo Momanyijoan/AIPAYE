@@ -1,0 +1,70 @@
+NATIONAL SOCIAL SECURITY FUND ACT 2013
+Third Schedule — Contribution Rates
+LAWS OF KENYA — No. 45 of 2013
+
+Source: Kenya Law Reports — kenyalaw.org
+Retrieved: January 2026
+URL: https://kenyalaw.org/lex/actview.xql?actid=No.%2045%20of%202013
+
+=== PHASE 3 RATES (effective 1 February 2025) ===
+
+The NSSF Act 2013 introduced a phased implementation of contribution rates.
+Phase 3 came into effect on 1 February 2025 and is CURRENTLY IN FORCE.
+
+─────────────────────────────────────────────────────────────────────────────
+KEY DEFINITIONS
+─────────────────────────────────────────────────────────────────────────────
+
+Lower Earnings Limit (LEL) = KES 8,000 per month
+Upper Earnings Limit (UEL) = KES 72,000 per month
+Contribution rate (both employer and employee) = 6%
+
+─────────────────────────────────────────────────────────────────────────────
+TIER I — Mandatory, all employees
+─────────────────────────────────────────────────────────────────────────────
+
+Employee contribution: 6% of the lesser of (gross salary) and (LEL)
+Employer contribution: Equal to employee Tier I contribution
+
+For salary ≤ KES 8,000:  Tier I = gross × 6%
+For salary > KES 8,000:  Tier I = 8,000 × 6% = KES 480 per month
+
+─────────────────────────────────────────────────────────────────────────────
+TIER II — Applies to earnings above LEL up to UEL
+─────────────────────────────────────────────────────────────────────────────
+
+Employee contribution: 6% of (salary − LEL), capped at (UEL − LEL)
+
+For salary ≤ LEL (KES 8,000):     Tier II = KES 0
+For LEL < salary ≤ UEL:           Tier II = (salary − 8,000) × 6%
+For salary > UEL (KES 72,000):    Tier II = (72,000 − 8,000) × 6% = KES 3,840
+
+─────────────────────────────────────────────────────────────────────────────
+TOTAL EMPLOYEE NSSF CONTRIBUTION
+─────────────────────────────────────────────────────────────────────────────
+
+Total = Tier I + Tier II
+
+Minimum: KES 0 (if gross = 0) / KES 480 (if gross ≥ LEL)
+Maximum: KES 480 + KES 3,840 = KES 4,320 per month
+         (applies when gross salary ≥ KES 72,000)
+
+─────────────────────────────────────────────────────────────────────────────
+PHASE HISTORY
+─────────────────────────────────────────────────────────────────────────────
+
+Phase 1 (Feb 2014): Capped at KES 400/month employee
+Phase 2 (Feb 2024): Increased — max KES 2,160/month employee
+Phase 3 (Feb 2025): Current rates — max KES 4,320/month employee
+
+IMPORTANT: Do NOT use Phase 1 or Phase 2 caps. Phase 3 is the applicable rate.
+
+─────────────────────────────────────────────────────────────────────────────
+NSSF AND TAXABLE INCOME
+─────────────────────────────────────────────────────────────────────────────
+
+NSSF employee contributions are an allowable deduction against taxable income
+under the Income Tax Act Cap 470, confirmed by the Kenya Tax Laws Amendment
+Act 2024 (effective 27 December 2024).
+
+Taxable income = gross salary − NSSF − SHIF − AHL

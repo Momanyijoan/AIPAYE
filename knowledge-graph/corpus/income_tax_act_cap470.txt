@@ -1,0 +1,42 @@
+INCOME TAX ACT, CHAPTER 470
+LAWS OF KENYA
+
+Source: Kenya Law Reports — kenyalaw.org
+Retrieved: January 2026
+URL: https://kenyalaw.org/lex/actview.xql?actid=CAP.%20470
+
+=== PART III — IMPOSITION OF INCOME TAX ===
+
+Section 3 — Charge of tax
+Income tax shall be charged for each year of income upon all the income of a person,
+whether resident or non-resident, which accrued in or was derived from Kenya.
+
+Section 5 — Employment income
+For the purposes of this Act, gains or profits from employment include:
+(a) wages, salary, leave pay, sick pay, payment in lieu of leave, fees,
+    commissions, bonuses, gratuities, or subsistence, travelling, entertainment
+    or other allowances received in connection with the employment;
+(b) the value of any other benefit or advantage granted by or on behalf of the employer.
+
+Section 5(1A) — Personal Relief
+Every resident individual is entitled to a personal relief of KES 28,800 per year
+(KES 2,400 per month) to be offset against income tax liability.
+
+Section 37 — PAYE
+Every employer making payment of emoluments to an employee shall deduct therefrom
+income tax in accordance with the tax table prescribed by the Commissioner, and shall
+remit the same to the Commissioner not later than the ninth day of the month following
+that in which the deduction was made.
+
+=== SIXTH SCHEDULE — TAX RATES ===
+As amended by Finance Act 2023 (effective 1 July 2023):
+
+Monthly taxable income          Rate
+First KES 24,000               10%
+Next KES 8,333                 25%   (total up to KES 32,333)
+Next KES 467,667               30%   (total up to KES 500,000)
+Next KES 300,000               32.5% (total up to KES 800,000)
+Above KES 800,000              35%
+
+NOTE: These are the rates in force from 1 July 2023 through December 2025
+and remain in effect as of January 2026.
