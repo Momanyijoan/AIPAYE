@@ -1,0 +1,1 @@
+{ "name": "paye-engine", "version": "1.0.0", "description": "Deterministic PAYE computation engine for Kenya", "main": "paye_engine.js", "scripts": { "test": "node paye_engine.test.js" }, "license": "MIT" }
