@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="AI PAYE Chatbot — Get instant, legally-accurate Kenyan PAYE tax calculations in English, Kiswahili, or Sheng. Powered by Kenya Revenue Authority statutory data.">
+  <title>AI PAYE Chatbot — KRA Tax Assistant</title>
+  <link rel="icon" href="assets/favicon.ico" type="image/x-icon">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="app">
+
+    <!-- Header -->
+    <header id="main-header">
+      <div id="header-left">
+        <div id="bot-avatar" aria-hidden="true">KRA</div>
+        <div id="header-info">
+          <h1 id="bot-name">PAYE Chatbot</h1>
+          <span id="bot-status">Online · Powered by Kenya Tax Law</span>
+        </div>
+      </div>
+      <nav id="lang-toggle" aria-label="Language selection">
+        <button class="lang-btn active" data-lang="en" aria-pressed="true" id="btn-en">EN</button>
+        <button class="lang-btn" data-lang="sw" aria-pressed="false" id="btn-sw">SW</button>
+        <button class="lang-btn" data-lang="sheng" aria-pressed="false" id="btn-sheng">SHG</button>
+      </nav>
+    </header>
+
+    <!-- Chat window -->
+    <main id="chat-window" role="log" aria-live="polite" aria-label="Chat messages">
+      <!-- Messages injected here by JS -->
+    </main>
+
+    <!-- Input area -->
+    <footer id="input-area">
+      <div id="input-row">
+        <input
+          type="text"
+          id="user-input"
+          autocomplete="off"
+          autocorrect="off"
+          spellcheck="true"
+          maxlength="500"
+          placeholder="Ask about your PAYE tax…"
+          aria-label="Type your tax question"
+        >
+        <button id="send-btn" aria-label="Send message" disabled>
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="20" height="20" aria-hidden="true">
+            <path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/>
+          </svg>
+        </button>
+      </div>
+      <p id="disclaimer">
+        This chatbot provides guidance only. Always verify with
+        <a href="https://kra.go.ke" target="_blank" rel="noopener">KRA</a> or call
+        <a href="tel:0800720469">0800 720 469</a>.
+      </p>
+    </footer>
+
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
