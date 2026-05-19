@@ -1,0 +1,72 @@
+[
+  {
+    "id": "en-01",
+    "language": "english",
+    "intent": "computation",
+    "query": "How much PAYE will I pay on a salary of KES 50,000?",
+    "response": "On a gross monthly salary of KES 50,000, here is your breakdown:\n\n- NSSF (Phase 3): KES 3,000 [Source: NSSF Act 2013, Third Schedule]\n- SHIF (2.75%): KES 1,375 [Source: Social Health Insurance Act 2023, Section 26]\n- Affordable Housing Levy (1.5%): KES 750 [Source: Affordable Housing Act 2024, Section 7]\n- Taxable income: KES 44,875\n- PAYE gross tax: KES 8,245.85\n- Personal Relief: KES 2,400 [Source: Income Tax Act Cap 470]\n- PAYE income tax payable: KES 5,845.85 [Source: Finance Act 2023, Section 3]\n\nYour total deductions: KES 11,970.85\nYour net take-home pay: KES 38,029.15"
+  },
+  {
+    "id": "en-02",
+    "language": "english",
+    "intent": "informational",
+    "query": "What is the Affordable Housing Levy and how is it calculated?",
+    "response": "The Affordable Housing Levy (AHL) is a statutory deduction from your gross monthly salary, introduced to fund Kenya's affordable housing programme. [Source: Affordable Housing Act 2024, Section 7]\n\nThe rate is 1.5% of your gross monthly salary — there is no upper cap.\n\nFor example, if your salary is KES 60,000, your AHL deduction is KES 60,000 × 1.5% = KES 900.\n\nImportant: Since 27 December 2024, AHL is an allowable deduction — it reduces your taxable income before PAYE is calculated. [Source: Kenya Tax Laws Amendment Act 2024, Section 2]"
+  },
+  {
+    "id": "en-03",
+    "language": "english",
+    "intent": "out-of-scope",
+    "query": "How do I file my VAT returns on iTax?",
+    "response": "That question is outside my scope — I only help with PAYE, NSSF, SHIF, and Affordable Housing Levy queries.\n\nFor VAT help, please contact the KRA helpdesk:\n- Phone: 0800 720 469 (toll-free)\n- Online: itax.kra.go.ke\n- Email: callcentre@kra.go.ke"
+  },
+  {
+    "id": "sw-01",
+    "language": "kiswahili",
+    "intent": "computation",
+    "query": "Nitalipa kodi kiasi gani kwa mshahara wa shilingi 30,000?",
+    "response": "Kwa mshahara wa jumla wa KES 30,000 kwa mwezi, hapa kuna hesabu yako:\n\n- NSSF (Awamu ya 3): KES 1,800 [Chanzo: Sheria ya NSSF 2013, Jedwali la Tatu]\n- SHIF (asilimia 2.75): KES 825 [Chanzo: Sheria ya Bima ya Afya 2023, Kifungu 26]\n- Ushuru wa Nyumba za Bei Nafuu (asilimia 1.5): KES 450 [Chanzo: Sheria ya Nyumba za Bei Nafuu 2024]\n- Mapato yanayoweza kutozwa kodi: KES 26,925\n- Kodi ya PAYE: KES 731.25 [Chanzo: Sheria ya Fedha 2023, Kifungu 3]\n\nJumla ya makato: KES 3,806.25\nMshahara wa mkono: KES 26,193.75"
+  },
+  {
+    "id": "sw-02",
+    "language": "kiswahili",
+    "intent": "informational",
+    "query": "Msamaha wa kibinafsi (Personal Relief) ni nini?",
+    "response": "Msamaha wa kibinafsi ni punguzo la kodi ambalo kila mlipa kodi wa Kenya aliye mkazi anapata. [Chanzo: Sheria ya Kodi ya Mapato, Sura ya 470]\n\nKiasi: KES 2,400 kwa mwezi (KES 28,800 kwa mwaka).\n\nHu-punguza kodi unayolazimika kulipa. Kwa mfano, ikiwa PAYE yako ya jumla kabla ya msamaha ni KES 5,000, unalipa KES 5,000 minus KES 2,400 = KES 2,600 tu.\n\nTanbihi muhimu: Kuanzia Desemba 2024, msamaha wa SHIF na AHL ulifutwa. Msamaha wa kibinafsi ndio pekee uliobaki. [Chanzo: Sheria ya Marekebisho ya Kodi 2024, Kifungu 2]"
+  },
+  {
+    "id": "sw-03",
+    "language": "kiswahili",
+    "intent": "out-of-scope",
+    "query": "Ninaweza kupata hofu ya kushindwa kulipa mkopo wa benki kwenye iTax?",
+    "response": "Swali hili liko nje ya mada yangu. Sikuundwa kushughulikia masuala ya mikopo ya benki.\n\nTafadhali wasiliana na:\n- KRA Helpdesk: 0800 720 469 (bila malipo)\n- Tovuti: itax.kra.go.ke"
+  },
+  {
+    "id": "sw-04",
+    "language": "kiswahili",
+    "intent": "informational",
+    "query": "SHIF ni tofauti gani na NHIF?",
+    "response": "SHIF (Social Health Insurance Fund) ilichukua nafasi ya NHIF (National Hospital Insurance Fund) mwezi Oktoba 2024. [Chanzo: Sheria ya Bima ya Afya ya Jamii 2023, Kifungu 26]\n\nTofauti kuu:\n- NHIF ilikuwa na viwango vilivyowekwa kulingana na bendi za mshahara.\n- SHIF inahesabiwa kama asilimia 2.75 ya mshahara wako wote wa jumla — bila kiwango cha juu.\n- Kiwango cha chini cha SHIF ni KES 300 kwa mwezi.\n\nTanbihi: Kuanzia Desemba 2024, SHIF ni punguzo linaloruhusiwa — hupunguza mapato yako yanayotozwa kodi. [Chanzo: Sheria ya Marekebisho ya Kodi 2024]"
+  },
+  {
+    "id": "sheng-01",
+    "language": "sheng",
+    "intent": "computation",
+    "query": "Nitalipa ngapi kwa chapaa ya 80k?",
+    "response": "Sawa, kwa mshahara wa KES 80,000 hapa ndio hesabu yako:\n\n- NSSF: KES 4,320 (imefikia kiwango cha juu) [Finance Act 2023]\n- SHIF: KES 2,200 [Social Health Insurance Act 2023]\n- Housing Levy: KES 1,200 [Affordable Housing Act 2024]\n- Mapato ya kutozwa kodi: KES 72,280\n- PAYE: KES 14,067.35 [Finance Act 2023]\n\nMakato yote: KES 21,787.35\nUtabakiwa na: KES 58,212.65 mfukoni 💰"
+  },
+  {
+    "id": "sheng-02",
+    "language": "sheng",
+    "intent": "informational",
+    "query": "Makato ya NSSF Phase 3 yanakaa aje saa hii?",
+    "response": "Sawa, hii ndiyo NSSF Phase 3 ilivyo kuanzia February 2025: [NSSF Act 2013, Third Schedule]\n\n- Tier I: 6% ya kwanza ya KES 8,000 = KES 480 kwa mwezi\n- Tier II: 6% ya mshahara wako kati ya KES 8,001 na KES 72,000\n- Maximum yote ni KES 4,320 kwa mwezi — haitapita hapo\n\nKwa mfano kama unafanya 50k: Tier I = 480, Tier II = (50k - 8k) × 6% = 2,520. Jumla = KES 3,000."
+  },
+  {
+    "id": "sheng-03",
+    "language": "sheng",
+    "intent": "out-of-scope",
+    "query": "Sina uhakika kama biashara yangu inalipa VAT. Unaweza kunisaidia?",
+    "response": "Maze, hiyo ni nje ya kitu naweza kukusaidia nacho — mimi nashughulikia PAYE, NSSF, SHIF, na Housing Levy tu.\n\nKwa VAT ya biashara, piga KRA rungu:\n- Nambari: 0800 720 469 (bure kabisa)\n- Website: itax.kra.go.ke\n\nWatakusaidia vizuri zaidi kuliko mimi kwa hilo. 👍"
+  }
+]
