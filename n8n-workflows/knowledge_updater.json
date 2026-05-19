@@ -1,0 +1,123 @@
+{
+  "name": "AI PAYE Chatbot — Knowledge Update Monitor",
+  "nodes": [
+    {
+      "id": "node-schedule",
+      "name": "Daily Schedule (02:00 EAT)",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1,
+      "position": [240, 300],
+      "parameters": {
+        "rule": { "interval": [{ "field": "cronExpression", "expression": "0 23 * * *" }] }
+      },
+      "notes": "23:00 UTC = 02:00 EAT (UTC+3)"
+    },
+    {
+      "id": "node-fetch-kra",
+      "name": "Fetch KRA Public Notices",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4,
+      "position": [460, 240],
+      "parameters": {
+        "method": "GET",
+        "url": "https://www.kra.go.ke/news-center/public-notices",
+        "options": { "timeout": 15000 }
+      }
+    },
+    {
+      "id": "node-fetch-kenyalaw",
+      "name": "Fetch Kenya Law Finance Bills",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4,
+      "position": [460, 420],
+      "parameters": {
+        "method": "GET",
+        "url": "https://kenyalaw.org/kl/index.php?id=37",
+        "options": { "timeout": 15000 }
+      }
+    },
+    {
+      "id": "node-scan-keywords",
+      "name": "Scan for Tax Amendment Keywords",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [700, 300],
+      "parameters": {
+        "language": "javaScript",
+        "jsCode": "const KEYWORDS = [\n  'Finance Act', 'Tax Amendment', 'PAYE', 'NSSF', 'SHIF',\n  'Housing Levy', 'Personal Relief', 'Income Tax', 'Tax Laws Amendment'\n];\n\nconst kraBody     = $('Fetch KRA Public Notices').item.json.data ?? '';\nconst kenyaLawBody = $('Fetch Kenya Law Finance Bills').item.json.data ?? '';\nconst combined    = String(kraBody) + String(kenyaLawBody);\n\nconst found = KEYWORDS.filter(kw => combined.toLowerCase().includes(kw.toLowerCase()));\n\nreturn [{\n  json: {\n    hasMatch: found.length > 0,\n    matchedKeywords: found,\n    checkedAt: new Date().toISOString(),\n  }\n}];"
+      }
+    },
+    {
+      "id": "node-if-match",
+      "name": "Any Tax Keywords Found?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [920, 300],
+      "parameters": {
+        "conditions": {
+          "conditions": [
+            { "leftValue": "={{ $json.hasMatch }}", "rightValue": true, "operator": { "type": "boolean", "operation": "equals" } }
+          ]
+        }
+      }
+    },
+    {
+      "id": "node-alert",
+      "name": "Alert Admin via WhatsApp (Meta API)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4,
+      "position": [1140, 180],
+      "parameters": {
+        "method": "POST",
+        "url": "=https://graph.facebook.com/v19.0/{{ $env.META_WA_PHONE_ID }}/messages",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "contentType": "json",
+        "body": {
+          "messaging_product": "whatsapp",
+          "to": "={{ $env.ADMIN_PHONE_NUMBER }}",
+          "type": "text",
+          "text": {
+            "body": "=⚠️ *AI PAYE Chatbot — Tax Law Alert*\n\nKeywords detected in KRA/Kenya Law pages:\n{{ $('Scan for Tax Amendment Keywords').item.json.matchedKeywords.join(', ') }}\n\nChecked at: {{ $('Scan for Tax Amendment Keywords').item.json.checkedAt }}\n\nPlease review manually before updating the knowledge graph.\n\nKRA: https://www.kra.go.ke/news-center/public-notices\nKenya Law: https://kenyalaw.org/kl/index.php?id=37"
+          }
+        },
+        "options": {}
+      },
+      "notes": "Add ADMIN_PHONE_NUMBER to .env. Set Authorization header to 'Bearer META_WA_TOKEN' in credential manager."
+    },
+    {
+      "id": "node-log-no-match",
+      "name": "Log No Changes Found",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3,
+      "position": [1140, 420],
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            { "id": "1", "name": "status", "value": "No tax amendment keywords detected", "type": "string" },
+            { "id": "2", "name": "checkedAt", "value": "={{ $('Scan for Tax Amendment Keywords').item.json.checkedAt }}", "type": "string" }
+          ]
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Daily Schedule (02:00 EAT)": {
+      "main": [
+        [{ "node": "Fetch KRA Public Notices",    "type": "main", "index": 0 }],
+        [{ "node": "Fetch Kenya Law Finance Bills","type": "main", "index": 0 }]
+      ]
+    },
+    "Fetch KRA Public Notices":      { "main": [[{ "node": "Scan for Tax Amendment Keywords", "type": "main", "index": 0 }]] },
+    "Fetch Kenya Law Finance Bills":  { "main": [[{ "node": "Scan for Tax Amendment Keywords", "type": "main", "index": 0 }]] },
+    "Scan for Tax Amendment Keywords":{ "main": [[{ "node": "Any Tax Keywords Found?",         "type": "main", "index": 0 }]] },
+    "Any Tax Keywords Found?": {
+      "main": [
+        [{ "node": "Alert Admin via WhatsApp (Meta API)", "type": "main", "index": 0 }],
+        [{ "node": "Log No Changes Found",                "type": "main", "index": 0 }]
+      ]
+    }
+  },
+  "settings": { "executionOrder": "v1" }
+}

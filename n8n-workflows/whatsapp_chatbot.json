@@ -1,0 +1,286 @@
+{
+  "name": "AI PAYE Chatbot — WhatsApp (Meta Cloud API)",
+  "nodes": [
+    {
+      "id": "node-wa-webhook",
+      "name": "WhatsApp Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 1,
+      "position": [240, 300],
+      "parameters": {
+        "path": "whatsapp",
+        "httpMethod": "=GET,POST",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "notes": "Accepts both GET (Meta verification) and POST (incoming messages)"
+    },
+    {
+      "id": "node-method-split",
+      "name": "GET or POST?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [460, 300],
+      "parameters": {
+        "conditions": {
+          "options": { "caseSensitive": false },
+          "conditions": [
+            { "leftValue": "={{ $json.method }}", "rightValue": "GET", "operator": { "type": "string", "operation": "equals" } }
+          ]
+        }
+      }
+    },
+    {
+      "id": "node-verify-respond",
+      "name": "Respond with hub.challenge",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1,
+      "position": [680, 180],
+      "parameters": {
+        "respondWith": "text",
+        "responseBody": "={{ $json.query['hub.challenge'] }}",
+        "options": { "responseCode": 200 }
+      },
+      "notes": "Returns hub.challenge to complete Meta webhook verification"
+    },
+    {
+      "id": "node-validate-sig",
+      "name": "Validate Signature",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [680, 420],
+      "parameters": {
+        "language": "javaScript",
+        "jsCode": "const crypto = require('crypto');\nconst secret = $env.META_APP_SECRET;\nconst sigHeader = ($input.all()[0].json.headers?.['x-hub-signature-256'] ?? '');\nconst sig = sigHeader.replace('sha256=', '');\nconst body = JSON.stringify($input.all()[0].json.body);\nconst expected = crypto.createHmac('sha256', secret).update(body).digest('hex');\n\nif (!sig || sig !== expected) {\n  throw new Error('Webhook signature invalid — possible replay or tampering attack');\n}\n\n// Pass through\nreturn $input.all();"
+      }
+    },
+    {
+      "id": "node-extract-wa",
+      "name": "Extract WhatsApp Message",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3,
+      "position": [900, 420],
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            { "id": "1", "name": "query",      "value": "={{ $json.body.entry[0].changes[0].value.messages[0].text.body }}", "type": "string" },
+            { "id": "2", "name": "session_id", "value": "={{ $json.body.entry[0].changes[0].value.messages[0].from }}", "type": "string" },
+            { "id": "3", "name": "from",       "value": "={{ $json.body.entry[0].changes[0].value.messages[0].from }}", "type": "string" },
+            { "id": "4", "name": "language",   "value": "auto", "type": "string" }
+          ]
+        },
+        "options": {}
+      },
+      "notes": "session_id = WhatsApp number — uniquely identifies user across conversations"
+    },
+    {
+      "id": "node-wa-intent",
+      "name": "LLM: Intent Detection",
+      "type": "@n8n/n8n-nodes-langchain.openAi",
+      "typeVersion": 1,
+      "position": [1120, 420],
+      "parameters": {
+        "model": "gpt-4o",
+        "messages": {
+          "values": [
+            { "role": "system", "content": "Classify the tax query. Respond with ONLY one word: computation, informational, or out-of-scope." },
+            { "role": "user",   "content": "Query: {{ $json.query }}\nQuery again: {{ $json.query }}\n\nRespond with ONLY: computation, informational, or out-of-scope" }
+          ]
+        }
+      }
+    },
+    {
+      "id": "node-wa-route",
+      "name": "Route by Intent",
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3,
+      "position": [1340, 420],
+      "parameters": {
+        "mode": "rules",
+        "rules": {
+          "values": [
+            {
+              "outputKey": "computation",
+              "conditions": {
+                "conditions": [{ "leftValue": "={{ $json.message.content.trim().toLowerCase() }}", "rightValue": "computation", "operator": { "type": "string", "operation": "equals" } }]
+              }
+            },
+            {
+              "outputKey": "informational",
+              "conditions": {
+                "conditions": [{ "leftValue": "={{ $json.message.content.trim().toLowerCase() }}", "rightValue": "informational", "operator": { "type": "string", "operation": "equals" } }]
+              }
+            }
+          ]
+        },
+        "fallbackOutput": "out-of-scope"
+      }
+    },
+    {
+      "id": "node-wa-extract-salary",
+      "name": "LLM: Extract Salary",
+      "type": "@n8n/n8n-nodes-langchain.openAi",
+      "typeVersion": 1,
+      "position": [1560, 300],
+      "parameters": {
+        "model": "gpt-4o",
+        "messages": {
+          "values": [
+            { "role": "system", "content": "Extract the gross monthly salary as a plain number only. No text, no currency symbols. If annual, divide by 12. If not found, return 0." },
+            { "role": "user",   "content": "Message: {{ $('Extract WhatsApp Message').item.json.query }}\nMessage again: {{ $('Extract WhatsApp Message').item.json.query }}\n\nReturn ONLY the number:" }
+          ]
+        }
+      }
+    },
+    {
+      "id": "node-wa-compute",
+      "name": "Code Node: computePAYE()",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [1780, 300],
+      "parameters": {
+        "language": "javaScript",
+        "jsCode": "function computePAYE(grossMonthly) {\n  if (typeof grossMonthly !== 'number' || isNaN(grossMonthly)) throw new Error('Invalid input');\n  if (grossMonthly < 0) throw new Error('grossMonthly cannot be negative');\n  const lel = 8000, uel = 72000;\n  const tierI  = Math.min(grossMonthly, lel) * 0.06;\n  const tierII = grossMonthly > lel ? Math.min(grossMonthly - lel, uel - lel) * 0.06 : 0;\n  const nssf = tierI + tierII;\n  const shif = Math.max(grossMonthly * 0.0275, 300);\n  const ahl  = grossMonthly * 0.015;\n  const taxable = Math.max(grossMonthly - nssf - shif - ahl, 0);\n  const bands = [{limit:24000,rate:0.10},{limit:8333,rate:0.25},{limit:467667,rate:0.30},{limit:300000,rate:0.325},{limit:Infinity,rate:0.35}];\n  let remaining = taxable, grossTax = 0;\n  for (const b of bands) { const c = Math.min(remaining, b.limit); grossTax += c * b.rate; remaining -= c; if (remaining <= 0) break; }\n  const personalRelief = 2400;\n  const incomeTax = Math.max(grossTax - personalRelief, 0);\n  const totalDeductions = nssf + shif + ahl + incomeTax;\n  return { grossMonthly, nssf: Math.round(nssf*100)/100, shif: Math.round(shif*100)/100, ahl: Math.round(ahl*100)/100, taxableIncome: Math.round(taxable*100)/100, grossTax: Math.round(grossTax*100)/100, personalRelief, incomeTax: Math.round(incomeTax*100)/100, totalDeductions: Math.round(totalDeductions*100)/100, netPay: Math.round((grossMonthly-totalDeductions)*100)/100 };\n}\nconst gross = parseFloat($('LLM: Extract Salary').item.json.message.content.trim());\nif (!gross || isNaN(gross) || gross <= 0) return [{ json: { error: true, paye: null } }];\nreturn [{ json: { error: false, paye: computePAYE(gross) } }];"
+      }
+    },
+    {
+      "id": "node-wa-format-compute",
+      "name": "LLM: Format Computation Reply",
+      "type": "@n8n/n8n-nodes-langchain.openAi",
+      "typeVersion": 1,
+      "position": [2000, 300],
+      "parameters": {
+        "model": "gpt-4o",
+        "messages": {
+          "values": [
+            { "role": "system", "content": "You are the AI PAYE Chatbot replying via WhatsApp. Keep responses concise (WhatsApp readers skim). Use emojis sparingly. Use ONLY the exact figures from the computation. Cite each statutory source." },
+            { "role": "user",   "content": "User asked: {{ $('Extract WhatsApp Message').item.json.query }}\n\nComputation (use EXACTLY these figures):\n{{ JSON.stringify($('Code Node: computePAYE()').item.json.paye, null, 2) }}\n\nUser asked again: {{ $('Extract WhatsApp Message').item.json.query }}\n\nWrite a WhatsApp-friendly breakdown with net take-home pay clearly at the end." }
+          ]
+        }
+      }
+    },
+    {
+      "id": "node-wa-neo4j",
+      "name": "Neo4j: Fetch Statutory Context",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4,
+      "position": [1560, 540],
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $env.NEO4J_URI.replace('neo4j+s://', 'https://').replace('.io', '.io:7474') }}/db/neo4j/tx/commit",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpBasicAuth",
+        "sendBody": true,
+        "contentType": "json",
+        "body": {
+          "statements": [{ "statement": "MATCH (t:TaxConcept) OPTIONAL MATCH (t)-[:MANDATED_BY]->(l:LegalSource) RETURN t.name, t.description, t.rate, l.title, l.section LIMIT 30", "parameters": {} }]
+        }
+      }
+    },
+    {
+      "id": "node-wa-info-reply",
+      "name": "LLM: Informational Reply",
+      "type": "@n8n/n8n-nodes-langchain.openAi",
+      "typeVersion": 1,
+      "position": [1780, 540],
+      "parameters": {
+        "model": "gpt-4o",
+        "messages": {
+          "values": [
+            { "role": "system", "content": "You are the AI PAYE Chatbot on WhatsApp. Use ONLY retrieved context. Cite sources. If context lacks the answer, direct user to KRA 0800 720 469." },
+            { "role": "user",   "content": "Context: {{ JSON.stringify($json.data?.results?.[0]?.data ?? []) }}\n\nUser: {{ $('Extract WhatsApp Message').item.json.query }}\nUser again: {{ $('Extract WhatsApp Message').item.json.query }}" }
+          ]
+        }
+      }
+    },
+    {
+      "id": "node-wa-oos",
+      "name": "Out-of-Scope Reply",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3,
+      "position": [1560, 680],
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            { "id": "1", "name": "reply", "value": "That's outside what I can help with. I only assist with PAYE, NSSF, SHIF, and Housing Levy. For other tax queries, call KRA on 0800 720 469 (free) or visit itax.kra.go.ke 📞", "type": "string" }
+          ]
+        }
+      }
+    },
+    {
+      "id": "node-wa-merge",
+      "name": "Pick Final Reply",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [2200, 420],
+      "parameters": {
+        "language": "javaScript",
+        "jsCode": "const computeReply = $('LLM: Format Computation Reply')?.item?.json?.message?.content;\nconst infoReply    = $('LLM: Informational Reply')?.item?.json?.message?.content;\nconst oosReply     = $('Out-of-Scope Reply')?.item?.json?.reply;\nconst from         = $('Extract WhatsApp Message').item.json.from;\nconst reply = computeReply ?? infoReply ?? oosReply ?? 'Sorry, I could not process your request. Please try again.';\nreturn [{ json: { reply, from } }];"
+      }
+    },
+    {
+      "id": "node-wa-send",
+      "name": "Send WhatsApp Reply (Meta API)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4,
+      "position": [2420, 420],
+      "parameters": {
+        "method": "POST",
+        "url": "=https://graph.facebook.com/v19.0/{{ $env.META_WA_PHONE_ID }}/messages",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "contentType": "json",
+        "body": {
+          "messaging_product": "whatsapp",
+          "to": "={{ $json.from }}",
+          "type": "text",
+          "text": { "body": "={{ $json.reply }}" }
+        },
+        "options": {}
+      },
+      "notes": "Set Authorization header to 'Bearer {{ META_WA_TOKEN }}' via n8n credential manager"
+    },
+    {
+      "id": "node-wa-200",
+      "name": "Respond 200 OK to Meta",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1,
+      "position": [2640, 420],
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={ \"status\": \"ok\" }",
+        "options": { "responseCode": 200 }
+      },
+      "notes": "Meta requires a 200 within 20 seconds or it will retry the webhook"
+    }
+  ],
+  "connections": {
+    "WhatsApp Webhook":              { "main": [[{ "node": "GET or POST?",               "type": "main", "index": 0 }]] },
+    "GET or POST?": {
+      "main": [
+        [{ "node": "Respond with hub.challenge", "type": "main", "index": 0 }],
+        [{ "node": "Validate Signature",         "type": "main", "index": 0 }]
+      ]
+    },
+    "Validate Signature":            { "main": [[{ "node": "Extract WhatsApp Message",  "type": "main", "index": 0 }]] },
+    "Extract WhatsApp Message":      { "main": [[{ "node": "LLM: Intent Detection",     "type": "main", "index": 0 }]] },
+    "LLM: Intent Detection":         { "main": [[{ "node": "Route by Intent",           "type": "main", "index": 0 }]] },
+    "Route by Intent": {
+      "main": [
+        [{ "node": "LLM: Extract Salary",            "type": "main", "index": 0 }],
+        [{ "node": "Neo4j: Fetch Statutory Context",  "type": "main", "index": 0 }],
+        [{ "node": "Out-of-Scope Reply",              "type": "main", "index": 0 }]
+      ]
+    },
+    "LLM: Extract Salary":           { "main": [[{ "node": "Code Node: computePAYE()",      "type": "main", "index": 0 }]] },
+    "Code Node: computePAYE()":      { "main": [[{ "node": "LLM: Format Computation Reply", "type": "main", "index": 0 }]] },
+    "LLM: Format Computation Reply": { "main": [[{ "node": "Pick Final Reply",              "type": "main", "index": 0 }]] },
+    "Neo4j: Fetch Statutory Context":{ "main": [[{ "node": "LLM: Informational Reply",      "type": "main", "index": 0 }]] },
+    "LLM: Informational Reply":      { "main": [[{ "node": "Pick Final Reply",              "type": "main", "index": 0 }]] },
+    "Out-of-Scope Reply":            { "main": [[{ "node": "Pick Final Reply",              "type": "main", "index": 0 }]] },
+    "Pick Final Reply":              { "main": [[{ "node": "Send WhatsApp Reply (Meta API)","type": "main", "index": 0 }]] },
+    "Send WhatsApp Reply (Meta API)":{ "main": [[{ "node": "Respond 200 OK to Meta",        "type": "main", "index": 0 }]] }
+  },
+  "settings": { "executionOrder": "v1" }
+}

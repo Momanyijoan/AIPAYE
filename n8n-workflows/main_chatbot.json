@@ -1,0 +1,261 @@
+{
+  "name": "AI PAYE Chatbot — Main Workflow",
+  "nodes": [
+    {
+      "id": "node-webhook",
+      "name": "Webhook Trigger",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 1,
+      "position": [240, 300],
+      "parameters": {
+        "path": "paye-chat",
+        "httpMethod": "POST",
+        "responseMode": "lastNode",
+        "options": {}
+      }
+    },
+    {
+      "id": "node-extract",
+      "name": "Extract Query and Session",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3,
+      "position": [460, 300],
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            { "id": "1", "name": "query",      "value": "={{ $json.body.message }}", "type": "string" },
+            { "id": "2", "name": "session_id", "value": "={{ $json.body.session_id }}", "type": "string" },
+            { "id": "3", "name": "language",   "value": "={{ $json.body.language ?? 'auto' }}", "type": "string" }
+          ]
+        }
+      }
+    },
+    {
+      "id": "node-intent",
+      "name": "LLM Intent Detection",
+      "type": "@n8n/n8n-nodes-langchain.openAi",
+      "typeVersion": 1,
+      "position": [680, 300],
+      "parameters": {
+        "model": "gpt-4o",
+        "messages": {
+          "values": [
+            {
+              "role": "system",
+              "content": "You classify tax queries into exactly one of three categories. Respond with ONLY one word — no punctuation, no explanation."
+            },
+            {
+              "role": "user",
+              "content": "Classify the following query:\n\"computation\" — the user wants to know their PAYE, net pay, or deduction amounts (they mention a salary figure)\n\"informational\" — the user wants to understand a tax concept, law, or rate\n\"out-of-scope\" — the query is about VAT, corporate tax, loans, or anything unrelated to PAYE/NSSF/SHIF/AHL\n\nQuery: {{ $json.query }}\nQuery again (review carefully before deciding): {{ $json.query }}\n\nRespond with ONLY one word: computation, informational, or out-of-scope"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "node-if-intent",
+      "name": "Route by Intent",
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3,
+      "position": [900, 300],
+      "parameters": {
+        "mode": "rules",
+        "rules": {
+          "values": [
+            {
+              "outputKey": "computation",
+              "conditions": {
+                "options": { "caseSensitive": false },
+                "conditions": [{ "leftValue": "={{ $json.message.content.trim().toLowerCase() }}", "rightValue": "computation", "operator": { "type": "string", "operation": "equals" } }]
+              }
+            },
+            {
+              "outputKey": "informational",
+              "conditions": {
+                "options": { "caseSensitive": false },
+                "conditions": [{ "leftValue": "={{ $json.message.content.trim().toLowerCase() }}", "rightValue": "informational", "operator": { "type": "string", "operation": "equals" } }]
+              }
+            }
+          ]
+        },
+        "fallbackOutput": "out-of-scope"
+      }
+    },
+    {
+      "id": "node-neo4j-bands",
+      "name": "Neo4j: Fetch Tax Bands",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4,
+      "position": [1120, 160],
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $env.NEO4J_URI.replace('neo4j+s://', 'https://').replace('.io', '.io:7474') }}/db/neo4j/tx/commit",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpBasicAuth",
+        "sendBody": true,
+        "contentType": "json",
+        "body": {
+          "statements": [
+            {
+              "statement": "MATCH (t:TaxConcept)-[:HAS_BAND]->(b:IncomeBand) OPTIONAL MATCH (t)-[:MANDATED_BY]->(l:LegalSource) RETURN t.name AS concept, b.lower AS lower, b.upper AS upper, b.rate AS rate, l.title AS source, l.section AS section ORDER BY t.name, b.lower",
+              "parameters": {}
+            }
+          ]
+        }
+      },
+      "notes": "TODO: Replace URL with your Neo4j AuraDB HTTP endpoint. Use n8n credential manager for auth."
+    },
+    {
+      "id": "node-extract-salary",
+      "name": "LLM: Extract Salary Number",
+      "type": "@n8n/n8n-nodes-langchain.openAi",
+      "typeVersion": 1,
+      "position": [1120, 260],
+      "parameters": {
+        "model": "gpt-4o",
+        "messages": {
+          "values": [
+            {
+              "role": "system",
+              "content": "Extract the gross monthly salary figure from the user's message. Return ONLY a plain number (no commas, no currency symbol, no text). If the salary is given as an annual figure, divide by 12. If no salary figure is present, return 0."
+            },
+            {
+              "role": "user",
+              "content": "Message: {{ $('Extract Query and Session').item.json.query }}\nMessage again: {{ $('Extract Query and Session').item.json.query }}\n\nReturn ONLY the number:"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "node-compute",
+      "name": "Code Node: computePAYE()",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [1340, 260],
+      "parameters": {
+        "language": "javaScript",
+        "jsCode": "// ── DETERMINISTIC PAYE ENGINE (paste verbatim — do not modify) ──────────────\nfunction computePAYE(grossMonthly) {\n  if (typeof grossMonthly !== 'number' || isNaN(grossMonthly)) throw new Error('grossMonthly must be a number');\n  if (grossMonthly < 0) throw new Error('grossMonthly cannot be negative');\n\n  const lel = 8000, uel = 72000;\n  const tierI  = Math.min(grossMonthly, lel) * 0.06;\n  const tierII = grossMonthly > lel ? Math.min(grossMonthly - lel, uel - lel) * 0.06 : 0;\n  const nssf = tierI + tierII;\n\n  const shif = Math.max(grossMonthly * 0.0275, 300);\n  const ahl  = grossMonthly * 0.015;\n  const taxable = Math.max(grossMonthly - nssf - shif - ahl, 0);\n\n  const bands = [\n    { limit: 24000,    rate: 0.10  },\n    { limit: 8333,     rate: 0.25  },\n    { limit: 467667,   rate: 0.30  },\n    { limit: 300000,   rate: 0.325 },\n    { limit: Infinity, rate: 0.35  },\n  ];\n  let remaining = taxable, grossTax = 0;\n  for (const band of bands) {\n    const chunk = Math.min(remaining, band.limit);\n    grossTax  += chunk * band.rate;\n    remaining -= chunk;\n    if (remaining <= 0) break;\n  }\n\n  const personalRelief = 2400;\n  const incomeTax = Math.max(grossTax - personalRelief, 0);\n  const totalDeductions = nssf + shif + ahl + incomeTax;\n  const netPay = grossMonthly - totalDeductions;\n\n  return {\n    grossMonthly,\n    nssf:            Math.round(nssf            * 100) / 100,\n    shif:            Math.round(shif            * 100) / 100,\n    ahl:             Math.round(ahl             * 100) / 100,\n    taxableIncome:   Math.round(taxable         * 100) / 100,\n    grossTax:        Math.round(grossTax        * 100) / 100,\n    personalRelief,\n    incomeTax:       Math.round(incomeTax       * 100) / 100,\n    totalDeductions: Math.round(totalDeductions * 100) / 100,\n    netPay:          Math.round(netPay          * 100) / 100,\n  };\n}\n// ── END ENGINE ───────────────────────────────────────────────────────────────\n\nconst salaryStr = $('LLM: Extract Salary Number').item.json.message.content.trim();\nconst gross = parseFloat(salaryStr);\n\nif (!gross || isNaN(gross) || gross <= 0) {\n  return [{ json: { error: true, message: 'Could not extract a valid salary figure from your message. Please state your gross monthly salary as a number, e.g. \"My salary is KES 50,000.\"' } }];\n}\n\nconst result = computePAYE(gross);\nreturn [{ json: { error: false, paye: result } }];"
+      }
+    },
+    {
+      "id": "node-llm-format-computation",
+      "name": "LLM: Format Computation Response",
+      "type": "@n8n/n8n-nodes-langchain.openAi",
+      "typeVersion": 1,
+      "position": [1560, 260],
+      "parameters": {
+        "model": "gpt-4o",
+        "messages": {
+          "values": [
+            {
+              "role": "system",
+              "content": "={{ $('Extract Query and Session').item.json.language === 'sw' ? 'Jibu kwa Kiswahili.' : $('Extract Query and Session').item.json.language === 'sheng' ? 'Jibu kwa Sheng — lugha ya vijana wa Kenya.' : 'Reply in English.' }} You are the AI PAYE Chatbot. Use ONLY the figures from the computation result provided. Do not recalculate anything. Show each deduction on a separate line. After every statutory claim add a citation like [Source: Finance Act 2023]. End clearly with the net take-home pay."
+            },
+            {
+              "role": "user",
+              "content": "The user asked: {{ $('Extract Query and Session').item.json.query }}\n\nComputation result (use EXACTLY these figures):\n{{ JSON.stringify($('Code Node: computePAYE()').item.json.paye, null, 2) }}\n\nThe user asked: {{ $('Extract Query and Session').item.json.query }}\n\nWrite a clear, friendly, step-by-step explanation of the tax breakdown."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "node-neo4j-context",
+      "name": "Neo4j: Fetch Statutory Context",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4,
+      "position": [1120, 420],
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $env.NEO4J_URI.replace('neo4j+s://', 'https://').replace('.io', '.io:7474') }}/db/neo4j/tx/commit",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpBasicAuth",
+        "sendBody": true,
+        "contentType": "json",
+        "body": {
+          "statements": [
+            {
+              "statement": "MATCH (t:TaxConcept) OPTIONAL MATCH (t)-[:MANDATED_BY]->(l:LegalSource) OPTIONAL MATCH (t)-[:ALLOWS_DEDUCTION]->(d:Deduction) OPTIONAL MATCH (r:Relief) RETURN t.name, t.description, t.rate, l.title, l.section, d.name, d.note, r.name, r.monthlyAmount, r.note LIMIT 50",
+              "parameters": {}
+            }
+          ]
+        }
+      },
+      "notes": "TODO: Replace URL with your Neo4j AuraDB HTTP endpoint."
+    },
+    {
+      "id": "node-llm-informational",
+      "name": "LLM: Answer Informational Query",
+      "type": "@n8n/n8n-nodes-langchain.openAi",
+      "typeVersion": 1,
+      "position": [1340, 420],
+      "parameters": {
+        "model": "gpt-4o",
+        "messages": {
+          "values": [
+            {
+              "role": "system",
+              "content": "You are the AI PAYE Chatbot. Answer ONLY using information from the retrieved context. After every statutory claim add a citation. If the context does not contain the answer, say you cannot confirm and direct the user to KRA."
+            },
+            {
+              "role": "user",
+              "content": "Retrieved context from knowledge graph:\n{{ JSON.stringify($json.data?.results?.[0]?.data ?? [], null, 2) }}\n\nUser query: {{ $('Extract Query and Session').item.json.query }}\nUser query again (review carefully): {{ $('Extract Query and Session').item.json.query }}\n\nAnswer in the user's language. Be friendly and cite your sources."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "node-out-of-scope",
+      "name": "Set Out-of-Scope Response",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3,
+      "position": [1120, 580],
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "1",
+              "name": "reply",
+              "value": "This question is outside my scope — I only help with PAYE, NSSF, SHIF, and Affordable Housing Levy. For other tax queries, please contact the KRA helpdesk on 0800 720 469 (toll-free) or visit itax.kra.go.ke.",
+              "type": "string"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "node-merge-response",
+      "name": "Merge and Format Final Response",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [1780, 300],
+      "parameters": {
+        "language": "javaScript",
+        "jsCode": "// Pick the reply from whichever branch ran\nconst computeReply = $('LLM: Format Computation Response')?.item?.json?.message?.content;\nconst infoReply    = $('LLM: Answer Informational Query')?.item?.json?.message?.content;\nconst oosReply     = $('Set Out-of-Scope Response')?.item?.json?.reply;\n\nconst reply = computeReply ?? infoReply ?? oosReply ?? 'I was unable to process your request. Please try again.';\nreturn [{ json: { reply } }];"
+      }
+    }
+  ],
+  "connections": {
+    "Webhook Trigger":                  { "main": [[{ "node": "Extract Query and Session", "type": "main", "index": 0 }]] },
+    "Extract Query and Session":        { "main": [[{ "node": "LLM Intent Detection",      "type": "main", "index": 0 }]] },
+    "LLM Intent Detection":             { "main": [[{ "node": "Route by Intent",            "type": "main", "index": 0 }]] },
+    "Route by Intent": {
+      "main": [
+        [{ "node": "LLM: Extract Salary Number",    "type": "main", "index": 0 }],
+        [{ "node": "Neo4j: Fetch Statutory Context", "type": "main", "index": 0 }],
+        [{ "node": "Set Out-of-Scope Response",      "type": "main", "index": 0 }]
+      ]
+    },
+    "LLM: Extract Salary Number":        { "main": [[{ "node": "Code Node: computePAYE()",          "type": "main", "index": 0 }]] },
+    "Code Node: computePAYE()":          { "main": [[{ "node": "LLM: Format Computation Response",  "type": "main", "index": 0 }]] },
+    "LLM: Format Computation Response":  { "main": [[{ "node": "Merge and Format Final Response",   "type": "main", "index": 0 }]] },
+    "Neo4j: Fetch Statutory Context":    { "main": [[{ "node": "LLM: Answer Informational Query",   "type": "main", "index": 0 }]] },
+    "LLM: Answer Informational Query":   { "main": [[{ "node": "Merge and Format Final Response",   "type": "main", "index": 0 }]] },
+    "Set Out-of-Scope Response":         { "main": [[{ "node": "Merge and Format Final Response",   "type": "main", "index": 0 }]] }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  }
+}
