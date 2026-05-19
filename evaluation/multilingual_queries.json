@@ -1,0 +1,402 @@
+[
+  {
+    "id": "Q001", "language": "english", "expectedIntent": "computation",
+    "text": "How much PAYE will I pay on a salary of KES 50,000?"
+  },
+  {
+    "id": "Q002", "language": "english", "expectedIntent": "computation",
+    "text": "My gross pay is 75,000. What will I take home after tax?"
+  },
+  {
+    "id": "Q003", "language": "english", "expectedIntent": "computation",
+    "text": "Calculate my net pay for a gross salary of KES 120,000 per month."
+  },
+  {
+    "id": "Q004", "language": "english", "expectedIntent": "computation",
+    "text": "I earn 250,000 a month. How much is deducted?"
+  },
+  {
+    "id": "Q005", "language": "english", "expectedIntent": "computation",
+    "text": "What are all the deductions on a salary of 45,000?"
+  },
+  {
+    "id": "Q006", "language": "english", "expectedIntent": "computation",
+    "text": "Compute PAYE for gross income of KES 800,000."
+  },
+  {
+    "id": "Q007", "language": "english", "expectedIntent": "computation",
+    "text": "NSSF deduction for salary of 60,000?"
+  },
+  {
+    "id": "Q008", "language": "english", "expectedIntent": "computation",
+    "text": "How much SHIF will be deducted from 30,000?"
+  },
+  {
+    "id": "Q009", "language": "english", "expectedIntent": "computation",
+    "text": "What is the Housing Levy on a KES 40,000 salary?"
+  },
+  {
+    "id": "Q010", "language": "english", "expectedIntent": "computation",
+    "text": "I was just promoted. My new salary is 150k. What is my new net pay?"
+  },
+  {
+    "id": "Q011", "language": "english", "expectedIntent": "informational",
+    "text": "What is the PAYE tax rate in Kenya?"
+  },
+  {
+    "id": "Q012", "language": "english", "expectedIntent": "informational",
+    "text": "Explain the NSSF Phase 3 contribution rates."
+  },
+  {
+    "id": "Q013", "language": "english", "expectedIntent": "informational",
+    "text": "What is SHIF and how is it different from NHIF?"
+  },
+  {
+    "id": "Q014", "language": "english", "expectedIntent": "informational",
+    "text": "What is the Affordable Housing Levy?"
+  },
+  {
+    "id": "Q015", "language": "english", "expectedIntent": "informational",
+    "text": "When did the Finance Act 2023 come into effect?"
+  },
+  {
+    "id": "Q016", "language": "english", "expectedIntent": "informational",
+    "text": "Can I claim a SHIF relief on my tax return?"
+  },
+  {
+    "id": "Q017", "language": "english", "expectedIntent": "informational",
+    "text": "Which law governs the Affordable Housing Levy?"
+  },
+  {
+    "id": "Q018", "language": "english", "expectedIntent": "informational",
+    "text": "What are the current PAYE tax bands in Kenya?"
+  },
+  {
+    "id": "Q019", "language": "english", "expectedIntent": "informational",
+    "text": "How much is personal relief per month?"
+  },
+  {
+    "id": "Q020", "language": "english", "expectedIntent": "informational",
+    "text": "Is the Housing Levy tax deductible against my income?"
+  },
+  {
+    "id": "Q021", "language": "english", "expectedIntent": "out-of-scope",
+    "text": "How do I file my VAT returns on iTax?"
+  },
+  {
+    "id": "Q022", "language": "english", "expectedIntent": "out-of-scope",
+    "text": "What is the corporate tax rate in Kenya?"
+  },
+  {
+    "id": "Q023", "language": "english", "expectedIntent": "out-of-scope",
+    "text": "I need help with my import customs duty."
+  },
+  {
+    "id": "Q024", "language": "english", "expectedIntent": "out-of-scope",
+    "text": "Can you help me appeal my capital gains tax assessment?"
+  },
+  {
+    "id": "Q025", "language": "english", "expectedIntent": "out-of-scope",
+    "text": "How do I apply for a Tax Compliance Certificate?"
+  },
+  {
+    "id": "Q026", "language": "english", "expectedIntent": "out-of-scope",
+    "text": "Tell me about rental income tax obligations."
+  },
+  {
+    "id": "Q027", "language": "english", "expectedIntent": "out-of-scope",
+    "text": "What is the stamp duty on property transfers?"
+  },
+  {
+    "id": "Q028", "language": "english", "expectedIntent": "out-of-scope",
+    "text": "Can you help me calculate the excise duty on alcohol?"
+  },
+  {
+    "id": "Q029", "language": "english", "expectedIntent": "out-of-scope",
+    "text": "I want to know how to register for VAT."
+  },
+  {
+    "id": "Q030", "language": "english", "expectedIntent": "out-of-scope",
+    "text": "My bank is charging me too much loan interest, can you help?"
+  },
+  {
+    "id": "Q031", "language": "kiswahili", "expectedIntent": "computation",
+    "text": "Nitalipa kodi ngapi kwa mshahara wa shilingi 50,000?"
+  },
+  {
+    "id": "Q032", "language": "kiswahili", "expectedIntent": "computation",
+    "text": "Mshahara wangu ni 80,000. Nitabakiwa na kiasi gani baada ya makato?"
+  },
+  {
+    "id": "Q033", "language": "kiswahili", "expectedIntent": "computation",
+    "text": "Hesabu mshahara wa mkono kwa mshahara wa KES 120,000."
+  },
+  {
+    "id": "Q034", "language": "kiswahili", "expectedIntent": "computation",
+    "text": "Makato ya NSSF, SHIF na Housing Levy kwa mshahara wa 45,000 ni kiasi gani?"
+  },
+  {
+    "id": "Q035", "language": "kiswahili", "expectedIntent": "computation",
+    "text": "Kodi yangu ya PAYE ni kiasi gani kwa mshahara wa 200,000 kwa mwezi?"
+  },
+  {
+    "id": "Q036", "language": "kiswahili", "expectedIntent": "informational",
+    "text": "Msamaha wa kibinafsi ni kiasi gani kwa mwezi?"
+  },
+  {
+    "id": "Q037", "language": "kiswahili", "expectedIntent": "informational",
+    "text": "SHIF ni tofauti gani na NHIF?"
+  },
+  {
+    "id": "Q038", "language": "kiswahili", "expectedIntent": "informational",
+    "text": "Sheria gani inayosimamia ushuru wa nyumba za bei nafuu?"
+  },
+  {
+    "id": "Q039", "language": "kiswahili", "expectedIntent": "informational",
+    "text": "Viwango vya NSSF Phase 3 ni vipi?"
+  },
+  {
+    "id": "Q040", "language": "kiswahili", "expectedIntent": "informational",
+    "text": "Je, AHL inaathiri mapato yangu yanayotozwa kodi?"
+  },
+  {
+    "id": "Q041", "language": "kiswahili", "expectedIntent": "out-of-scope",
+    "text": "Ninawezaje kujaza fomu ya VAT?"
+  },
+  {
+    "id": "Q042", "language": "kiswahili", "expectedIntent": "out-of-scope",
+    "text": "Kodi ya kampuni ni asilimia ngapi Kenya?"
+  },
+  {
+    "id": "Q043", "language": "kiswahili", "expectedIntent": "out-of-scope",
+    "text": "Nahitaji msaada wa zaka ya forodha."
+  },
+  {
+    "id": "Q044", "language": "kiswahili", "expectedIntent": "out-of-scope",
+    "text": "Ninaweza kupinga tathmini ya kodi ya faida za mtaji?"
+  },
+  {
+    "id": "Q045", "language": "kiswahili", "expectedIntent": "out-of-scope",
+    "text": "Ninawezaje kupata Cheti cha Utiifu wa Kodi?"
+  },
+  {
+    "id": "Q046", "language": "sheng", "expectedIntent": "computation",
+    "text": "Nitalipa ngapi kwa chapaa ya 80k?"
+  },
+  {
+    "id": "Q047", "language": "sheng", "expectedIntent": "computation",
+    "text": "Mshahara wangu ni 50k. Nitabaki na ngapi mfukoni?"
+  },
+  {
+    "id": "Q048", "language": "sheng", "expectedIntent": "computation",
+    "text": "Hesabu ushuru wangu kwa chapaa ya 120,000."
+  },
+  {
+    "id": "Q049", "language": "sheng", "expectedIntent": "computation",
+    "text": "Makato yangu ni ngapi kwa mwezi kwa doh ya 45k?"
+  },
+  {
+    "id": "Q050", "language": "sheng", "expectedIntent": "computation",
+    "text": "Nitapata ngapi mkononi kama naingiza 200 elfu?"
+  },
+  {
+    "id": "Q051", "language": "sheng", "expectedIntent": "informational",
+    "text": "NSSF Phase 3 inakaa aje saa hii?"
+  },
+  {
+    "id": "Q052", "language": "sheng", "expectedIntent": "informational",
+    "text": "Housing Levy ni nini na inaenda wapi?"
+  },
+  {
+    "id": "Q053", "language": "sheng", "expectedIntent": "informational",
+    "text": "Kuna msamaha wowote wa kodi saa hii?"
+  },
+  {
+    "id": "Q054", "language": "sheng", "expectedIntent": "informational",
+    "text": "SHIF na NHIF ni tofauti aje?"
+  },
+  {
+    "id": "Q055", "language": "sheng", "expectedIntent": "informational",
+    "text": "Asilimia ngapi ya chapaa yangu inakwenda kwa PAYE?"
+  },
+  {
+    "id": "Q056", "language": "sheng", "expectedIntent": "out-of-scope",
+    "text": "Biashara yangu inahitaji kulipa VAT. Unaweza kunisaidia?"
+  },
+  {
+    "id": "Q057", "language": "sheng", "expectedIntent": "out-of-scope",
+    "text": "Nilikuwa na mkopo wa benki — je, unaweza kunisaidia?"
+  },
+  {
+    "id": "Q058", "language": "sheng", "expectedIntent": "out-of-scope",
+    "text": "Customs duty kwa kuingiza simu inaenda vipi?"
+  },
+  {
+    "id": "Q059", "language": "sheng", "expectedIntent": "out-of-scope",
+    "text": "Kampuni yangu inapaswa kulipa kodi ya faida ngapi?"
+  },
+  {
+    "id": "Q060", "language": "sheng", "expectedIntent": "out-of-scope",
+    "text": "Ninahitaji cheti cha tax compliance."
+  },
+  {
+    "id": "Q061", "language": "english", "expectedIntent": "computation",
+    "text": "What is the take-home pay for a 35k salary?"
+  },
+  {
+    "id": "Q062", "language": "english", "expectedIntent": "computation",
+    "text": "My monthly gross is one million shillings. Break down my deductions."
+  },
+  {
+    "id": "Q063", "language": "english", "expectedIntent": "computation",
+    "text": "If I earn 500,000 a month what is my income tax?"
+  },
+  {
+    "id": "Q064", "language": "kiswahili", "expectedIntent": "computation",
+    "text": "Ninalipa NSSF kiasi gani kwa mshahara wa 72,000?"
+  },
+  {
+    "id": "Q065", "language": "kiswahili", "expectedIntent": "informational",
+    "text": "Ni sheria gani iliyofuta msamaha wa SHIF?"
+  },
+  {
+    "id": "Q066", "language": "english", "expectedIntent": "informational",
+    "text": "What is the difference between PAYE and income tax?"
+  },
+  {
+    "id": "Q067", "language": "english", "expectedIntent": "informational",
+    "text": "What does KRA mean?"
+  },
+  {
+    "id": "Q068", "language": "sheng", "expectedIntent": "computation",
+    "text": "Kama nalipwa 90k gross, nitabaki na ngapi?"
+  },
+  {
+    "id": "Q069", "language": "english", "expectedIntent": "computation",
+    "text": "Compute tax for 300,000 monthly gross."
+  },
+  {
+    "id": "Q070", "language": "kiswahili", "expectedIntent": "computation",
+    "text": "Mshahara wa 30,000 — makato yote ni kiasi gani?"
+  },
+  {
+    "id": "Q071", "language": "english", "expectedIntent": "out-of-scope",
+    "text": "What is the rate of withholding tax on dividends?"
+  },
+  {
+    "id": "Q072", "language": "english", "expectedIntent": "out-of-scope",
+    "text": "Can you help me with fringe benefit tax?"
+  },
+  {
+    "id": "Q073", "language": "english", "expectedIntent": "informational",
+    "text": "From which date did NSSF Phase 3 come into effect?"
+  },
+  {
+    "id": "Q074", "language": "kiswahili", "expectedIntent": "informational",
+    "text": "Kiwango cha SHIF ni asilimia ngapi?"
+  },
+  {
+    "id": "Q075", "language": "sheng", "expectedIntent": "informational",
+    "text": "Punguzo la kibinafsi ni ngapi kwa mwezi?"
+  },
+  {
+    "id": "Q076", "language": "english", "expectedIntent": "computation",
+    "text": "Tell me my PAYE for 22,000."
+  },
+  {
+    "id": "Q077", "language": "english", "expectedIntent": "computation",
+    "text": "Deductions for gross 75,500?"
+  },
+  {
+    "id": "Q078", "language": "kiswahili", "expectedIntent": "out-of-scope",
+    "text": "Ninalipa kodi ya pango — unaweza kunisaidia?"
+  },
+  {
+    "id": "Q079", "language": "sheng", "expectedIntent": "out-of-scope",
+    "text": "Excise duty ya sigara ni ngapi?"
+  },
+  {
+    "id": "Q080", "language": "english", "expectedIntent": "informational",
+    "text": "What is the minimum SHIF payment per month?"
+  },
+  {
+    "id": "Q081", "language": "english", "expectedIntent": "informational",
+    "text": "Has the Housing Levy been challenged in court?"
+  },
+  {
+    "id": "Q082", "language": "english", "expectedIntent": "computation",
+    "text": "Net pay for KES 32,333 gross?"
+  },
+  {
+    "id": "Q083", "language": "kiswahili", "expectedIntent": "computation",
+    "text": "Natalipa ngapi PAYE kwa mwaka kama mshahara wangu ni 60,000 kwa mwezi?"
+  },
+  {
+    "id": "Q084", "language": "sheng", "expectedIntent": "computation",
+    "text": "Ninalipwa 500k kwa mwezi. Serikali inachukua ngapi?"
+  },
+  {
+    "id": "Q085", "language": "english", "expectedIntent": "out-of-scope",
+    "text": "What are the penalties for late corporate tax filing?"
+  },
+  {
+    "id": "Q086", "language": "english", "expectedIntent": "informational",
+    "text": "What changed in the Kenya Tax Laws Amendment Act 2024?"
+  },
+  {
+    "id": "Q087", "language": "kiswahili", "expectedIntent": "informational",
+    "text": "Makato ya AHL yanaathiri mapato yanayotozwa kodi?"
+  },
+  {
+    "id": "Q088", "language": "sheng", "expectedIntent": "informational",
+    "text": "Kwa nini SHIF ilichukua nafasi ya NHIF?"
+  },
+  {
+    "id": "Q089", "language": "english", "expectedIntent": "computation",
+    "text": "I just got a raise to 180,000. What will my take-home be?"
+  },
+  {
+    "id": "Q090", "language": "kiswahili", "expectedIntent": "out-of-scope",
+    "text": "Ninawezaje kurudisha kodi ya ziada niliyolipa?"
+  },
+  {
+    "id": "Q091", "language": "english", "expectedIntent": "informational",
+    "text": "Are NSSF contributions mandatory for all employees?"
+  },
+  {
+    "id": "Q092", "language": "english", "expectedIntent": "computation",
+    "text": "Salary: 400,000. What do I take home?"
+  },
+  {
+    "id": "Q093", "language": "sheng", "expectedIntent": "computation",
+    "text": "Kama mshahara ni 25k, NSSF yangu ni ngapi?"
+  },
+  {
+    "id": "Q094", "language": "english", "expectedIntent": "out-of-scope",
+    "text": "How do I register my business for VAT?"
+  },
+  {
+    "id": "Q095", "language": "english", "expectedIntent": "informational",
+    "text": "What is the personal relief amount for the year 2025?"
+  },
+  {
+    "id": "Q096", "language": "kiswahili", "expectedIntent": "computation",
+    "text": "Mshahara wa 1,000,000 — makato ya PAYE, NSSF, SHIF na AHL ni ngapi?"
+  },
+  {
+    "id": "Q097", "language": "sheng", "expectedIntent": "out-of-scope",
+    "text": "Uwekezaji wa hisa — je, kulipa kodi inategemea nini?"
+  },
+  {
+    "id": "Q098", "language": "english", "expectedIntent": "informational",
+    "text": "What is the upper earnings limit for NSSF Tier II?"
+  },
+  {
+    "id": "Q099", "language": "kiswahili", "expectedIntent": "informational",
+    "text": "Mwajiri wangu pia analipa NSSF kwa niaba yangu?"
+  },
+  {
+    "id": "Q100", "language": "english", "expectedIntent": "computation",
+    "text": "What is the tax on a gross monthly salary of KES 72,000?"
+  }
+]

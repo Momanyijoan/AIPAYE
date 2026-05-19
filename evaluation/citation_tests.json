@@ -1,0 +1,143 @@
+[
+  {
+    "id": "C01",
+    "question": "What is the current PAYE rate for an income of KES 30,000 per month?",
+    "expected_act": "Finance Act 2023",
+    "expected_section": "Section 3",
+    "expected_answer_contains": ["25%", "10%"],
+    "notes": "KES 30,000 falls in both the 10% (first 24,000) and 25% (next 8,333) bands."
+  },
+  {
+    "id": "C02",
+    "question": "Which law introduced the Affordable Housing Levy?",
+    "expected_act": "Affordable Housing Act 2024",
+    "expected_section": "Section 7",
+    "expected_answer_contains": ["Affordable Housing Act", "2024", "1.5%"]
+  },
+  {
+    "id": "C03",
+    "question": "What is the NSSF Tier II upper earnings limit?",
+    "expected_act": "NSSF Act 2013",
+    "expected_section": "Third Schedule",
+    "expected_answer_contains": ["72,000", "UEL", "Third Schedule"]
+  },
+  {
+    "id": "C04",
+    "question": "When did NSSF Phase 3 contribution rates take effect?",
+    "expected_act": "NSSF Act 2013",
+    "expected_section": "Third Schedule",
+    "expected_answer_contains": ["February 2025", "Phase 3"]
+  },
+  {
+    "id": "C05",
+    "question": "What is the SHIF rate and which act governs it?",
+    "expected_act": "Social Health Insurance Act 2023",
+    "expected_section": "Section 26",
+    "expected_answer_contains": ["2.75%", "Social Health Insurance Act"]
+  },
+  {
+    "id": "C06",
+    "question": "What is the personal relief amount per month?",
+    "expected_act": "Income Tax Act Cap 470",
+    "expected_section": "Section 5",
+    "expected_answer_contains": ["2,400", "personal relief"]
+  },
+  {
+    "id": "C07",
+    "question": "Was the SHIF tax relief repealed?",
+    "expected_act": "Kenya Tax Laws Amendment Act 2024",
+    "expected_section": "Section 2",
+    "expected_answer_contains": ["repealed", "December 2024", "Kenya Tax Laws Amendment Act"]
+  },
+  {
+    "id": "C08",
+    "question": "Is the Affordable Housing Levy deductible from taxable income?",
+    "expected_act": "Kenya Tax Laws Amendment Act 2024",
+    "expected_section": "Section 2",
+    "expected_answer_contains": ["allowable", "deduction", "December 2024"]
+  },
+  {
+    "id": "C09",
+    "question": "What are the PAYE rates under the Finance Act 2023?",
+    "expected_act": "Finance Act 2023",
+    "expected_section": "Section 3",
+    "expected_answer_contains": ["10%", "25%", "30%", "32.5%", "35%"]
+  },
+  {
+    "id": "C10",
+    "question": "What is the minimum SHIF contribution per month?",
+    "expected_act": "Social Health Insurance Act 2023",
+    "expected_section": "Section 26",
+    "expected_answer_contains": ["300", "minimum"]
+  },
+  {
+    "id": "C11",
+    "question": "At what income level does the 35% PAYE band apply?",
+    "expected_act": "Finance Act 2023",
+    "expected_section": "Section 3",
+    "expected_answer_contains": ["800,000", "35%"]
+  },
+  {
+    "id": "C12",
+    "question": "What is the NSSF Tier I contribution rate?",
+    "expected_act": "NSSF Act 2013",
+    "expected_section": "Third Schedule",
+    "expected_answer_contains": ["6%", "8,000", "480"]
+  },
+  {
+    "id": "C13",
+    "question": "Which act reduced taxable income by adding SHIF and AHL as deductions?",
+    "expected_act": "Kenya Tax Laws Amendment Act 2024",
+    "expected_section": "Section 2",
+    "expected_answer_contains": ["Kenya Tax Laws Amendment Act", "2024", "SHIF", "AHL"]
+  },
+  {
+    "id": "C14",
+    "question": "What is the maximum total NSSF contribution per month for an employee?",
+    "expected_act": "NSSF Act 2013",
+    "expected_section": "Third Schedule",
+    "expected_answer_contains": ["4,320"]
+  },
+  {
+    "id": "C15",
+    "question": "At what monthly income does PAYE rate change from 10% to 25%?",
+    "expected_act": "Finance Act 2023",
+    "expected_section": "Section 3",
+    "expected_answer_contains": ["24,000"]
+  },
+  {
+    "id": "C16",
+    "question": "Which act is the statutory basis for PAYE in Kenya?",
+    "expected_act": "Income Tax Act Cap 470",
+    "expected_section": "Section 5",
+    "expected_answer_contains": ["Income Tax Act", "Cap 470"]
+  },
+  {
+    "id": "C17",
+    "question": "What is the AHL rate?",
+    "expected_act": "Affordable Housing Act 2024",
+    "expected_section": "Section 7",
+    "expected_answer_contains": ["1.5%"]
+  },
+  {
+    "id": "C18",
+    "question": "When did the Social Health Insurance Fund (SHIF) replace NHIF?",
+    "expected_act": "Social Health Insurance Act 2023",
+    "expected_section": "Section 26",
+    "expected_answer_contains": ["October 2024"]
+  },
+  {
+    "id": "C19",
+    "question": "What is the 30% PAYE band range?",
+    "expected_act": "Finance Act 2023",
+    "expected_section": "Section 3",
+    "expected_answer_contains": ["32,334", "500,000", "30%"]
+  },
+  {
+    "id": "C20",
+    "question": "What reliefs can I claim against PAYE as of January 2026?",
+    "expected_act": "Kenya Tax Laws Amendment Act 2024",
+    "expected_section": "Section 2",
+    "expected_answer_contains": ["personal relief", "2,400", "SHIF relief", "repealed"]
+  }
+]
