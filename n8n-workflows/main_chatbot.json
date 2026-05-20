@@ -33,11 +33,11 @@
     {
       "id": "node-intent",
       "name": "LLM Intent Detection",
-      "type": "@n8n/n8n-nodes-langchain.openAi",
+      "type": "@n8n/n8n-nodes-langchain.lmChatAnthropic",
       "typeVersion": 1,
       "position": [680, 300],
       "parameters": {
-        "model": "gpt-4o",
+        "model": "claude-sonnet-4-20250514",
         "messages": {
           "values": [
             {
@@ -108,11 +108,11 @@
     {
       "id": "node-extract-salary",
       "name": "LLM: Extract Salary Number",
-      "type": "@n8n/n8n-nodes-langchain.openAi",
+      "type": "@n8n/n8n-nodes-langchain.lmChatAnthropic",
       "typeVersion": 1,
       "position": [1120, 260],
       "parameters": {
-        "model": "gpt-4o",
+        "model": "claude-sonnet-4-20250514",
         "messages": {
           "values": [
             {
@@ -141,11 +141,11 @@
     {
       "id": "node-llm-format-computation",
       "name": "LLM: Format Computation Response",
-      "type": "@n8n/n8n-nodes-langchain.openAi",
+      "type": "@n8n/n8n-nodes-langchain.lmChatAnthropic",
       "typeVersion": 1,
       "position": [1560, 260],
       "parameters": {
-        "model": "gpt-4o",
+        "model": "claude-sonnet-4-20250514",
         "messages": {
           "values": [
             {
@@ -187,11 +187,11 @@
     {
       "id": "node-llm-informational",
       "name": "LLM: Answer Informational Query",
-      "type": "@n8n/n8n-nodes-langchain.openAi",
+      "type": "@n8n/n8n-nodes-langchain.lmChatAnthropic",
       "typeVersion": 1,
       "position": [1340, 420],
       "parameters": {
-        "model": "gpt-4o",
+        "model": "claude-sonnet-4-20250514",
         "messages": {
           "values": [
             {

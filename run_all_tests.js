@@ -251,7 +251,7 @@ check('meta-whatsapp-setup.md exists', fileExists('docs/meta-whatsapp-setup.md')
 
 // .env.example contains required keys
 const envExample = fs.readFileSync(path.join(ROOT, '.env.example'), 'utf-8');
-['META_WA_TOKEN', 'META_WA_PHONE_ID', 'META_WA_VERIFY_TOKEN', 'META_APP_SECRET', 'OPENAI_API_KEY', 'NEO4J_URI'].forEach(key => {
+['META_WA_TOKEN', 'META_WA_PHONE_ID', 'META_WA_VERIFY_TOKEN', 'META_APP_SECRET', 'ANTHROPIC_API_KEY', 'NEO4J_URI'].forEach(key => {
   check(`.env.example contains ${key}`, envExample.includes(key));
 });
 

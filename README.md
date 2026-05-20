@@ -12,7 +12,7 @@ A production-grade conversational tax assistant that answers PAYE queries in **E
 - Python 3.11+
 - Docker + Docker Compose
 - A VPS (4GB RAM, 2 vCPU minimum)
-- Accounts: Neo4j AuraDB (free), OpenAI, Meta Developer (WhatsApp Cloud API)
+- Accounts: Neo4j AuraDB (free), Anthropic (Claude API), Meta Developer (WhatsApp Cloud API)
 
 ### 1. Clone and configure
 ```bash
@@ -74,10 +74,10 @@ WhatsApp / Web UI
      Nginx (reverse proxy)
        ↓
       n8n (self-hosted, Docker)
-       ├── Intent Detection (GPT-4o)
+       ├── Intent Detection (Claude claude-sonnet-4-20250514)
        ├── Neo4j AuraDB (GraphRAG — Cypher only)
        ├── Code Node (deterministic computePAYE())
-       └── LLM Response (GPT-4o + Double-Prompt)
+       └── LLM Response (Claude claude-sonnet-4-20250514 + Double-Prompt)
 ```
 
 **Rule:** The LLM never does arithmetic. The Code Node does all calculations.

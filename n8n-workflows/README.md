@@ -21,7 +21,7 @@
 
 | Credential name | Type | Used by |
 |---|---|---|
-| `OpenAI API` | OpenAI API | Intent detection, LLM response nodes |
+| `Anthropic API` | Anthropic API | Intent detection, LLM response nodes (Claude claude-sonnet-4-20250514) |
 | `Neo4j AuraDB` | HTTP Basic Auth | Neo4j HTTP nodes |
 | `Meta WhatsApp Token` | HTTP Header Auth (`Authorization: Bearer TOKEN`) | WhatsApp send-reply node |
 

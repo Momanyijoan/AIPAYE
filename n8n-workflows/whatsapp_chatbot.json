@@ -76,11 +76,11 @@
     {
       "id": "node-wa-intent",
       "name": "LLM: Intent Detection",
-      "type": "@n8n/n8n-nodes-langchain.openAi",
+      "type": "@n8n/n8n-nodes-langchain.lmChatAnthropic",
       "typeVersion": 1,
       "position": [1120, 420],
       "parameters": {
-        "model": "gpt-4o",
+        "model": "claude-sonnet-4-20250514",
         "messages": {
           "values": [
             { "role": "system", "content": "Classify the tax query. Respond with ONLY one word: computation, informational, or out-of-scope." },
@@ -119,11 +119,11 @@
     {
       "id": "node-wa-extract-salary",
       "name": "LLM: Extract Salary",
-      "type": "@n8n/n8n-nodes-langchain.openAi",
+      "type": "@n8n/n8n-nodes-langchain.lmChatAnthropic",
       "typeVersion": 1,
       "position": [1560, 300],
       "parameters": {
-        "model": "gpt-4o",
+        "model": "claude-sonnet-4-20250514",
         "messages": {
           "values": [
             { "role": "system", "content": "Extract the gross monthly salary as a plain number only. No text, no currency symbols. If annual, divide by 12. If not found, return 0." },
@@ -146,11 +146,11 @@
     {
       "id": "node-wa-format-compute",
       "name": "LLM: Format Computation Reply",
-      "type": "@n8n/n8n-nodes-langchain.openAi",
+      "type": "@n8n/n8n-nodes-langchain.lmChatAnthropic",
       "typeVersion": 1,
       "position": [2000, 300],
       "parameters": {
-        "model": "gpt-4o",
+        "model": "claude-sonnet-4-20250514",
         "messages": {
           "values": [
             { "role": "system", "content": "You are the AI PAYE Chatbot replying via WhatsApp. Keep responses concise (WhatsApp readers skim). Use emojis sparingly. Use ONLY the exact figures from the computation. Cite each statutory source." },
@@ -180,11 +180,11 @@
     {
       "id": "node-wa-info-reply",
       "name": "LLM: Informational Reply",
-      "type": "@n8n/n8n-nodes-langchain.openAi",
+      "type": "@n8n/n8n-nodes-langchain.lmChatAnthropic",
       "typeVersion": 1,
       "position": [1780, 540],
       "parameters": {
-        "model": "gpt-4o",
+        "model": "claude-sonnet-4-20250514",
         "messages": {
           "values": [
             { "role": "system", "content": "You are the AI PAYE Chatbot on WhatsApp. Use ONLY retrieved context. Cite sources. If context lacks the answer, direct user to KRA 0800 720 469." },
